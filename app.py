@@ -109,10 +109,6 @@ def agregar_categoria():
 
     nueva = request.form.get('nueva_categoria', '').strip()
 
-    if not nueva:
-        flash("Debe ingresar un nombre de categoría", "error")
-        return redirect(url_for('home'))
-
     # Obtener categorías actuales (base + nuevas)
     categorias = session.get('categorias', CATEGORIAS_BASE.copy())
 
@@ -201,4 +197,5 @@ def logout():
 # ================================
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
+
 
