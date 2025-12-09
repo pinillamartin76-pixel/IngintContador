@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="info-row">
+    <div><strong>Usuario:</strong> {{ usuario }}</div>
+    <div><strong>Ruta:</strong> {{ ruta }}</div>
+  </div>
+
+  <form method="post" action="{{ url_for('accion') }}">
+    {% for c in categorias %}
+      <div class="row">
+        <div class="label">{{ c }}</div>
+        <div class="controls">
+          <button name="restar_{{ c }}" class="btn btn-red">-</button>
+          <span class="counter">{{ conteos[c] }}</span>
+          <button name="sumar_{{ c }}" class="btn btn-blue">+</button>
+        </div>
+      </div>
+    {% endfor %}
+
+    <hr style="margin:20px 0;">
+
+<h3>Agregar nueva categoría</h3>
+
+<form method="post" action="{{ url_for('agregar_categoria') }}">
+  <input type="text"
+         name="nueva_categoria"
+         class="input-text"
+         placeholder="Nombre de la nueva categoría"
+         required>
+  <button type="submit" class="btn btn-blue">Agregar</button>
+</form>
+
+    <div style="margin-top:14px;">
+      <!-- CONFIRMACIÓN SOLO AQUÍ -->
+      <button name="guardar"
+              value="1"
+              class="btn btn-red"
+              type="submit"
+              onclick="return confirm('¿Deseas guardar los datos?')">
+              Guardar Datos
+      </button>
+
+      <a href="{{ url_for('descargar') }}" class="btn btn-blue">Abrir Excel</a>
+
+      <!-- Confirmación al cerrar sesión -->
+      <a href="{{ url_for('logout') }}" 
+         class="btn btn-blue"
+         onclick="return confirm('¿Seguro que deseas cerrar sesión?')">
+         Cerrar Sesión
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

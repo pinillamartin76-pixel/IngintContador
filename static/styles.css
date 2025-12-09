@@ -1,0 +1,16 @@
+body{margin:0;padding:20px;background:#f4f6ff;font-family:Segoe UI, Tahoma, sans-serif}
+.app-container{max-width:720px;margin:0 auto}
+.card{background:#fff;padding:16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+h1{margin:0 0 12px}
+.label{color:#1f3c88}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0ff}
+.controls{display:flex;align-items:center;gap:8px}
+.counter{background:#e6e9ff;padding:6px 12px;border-radius:6px;min-width:40px;text-align:center;font-weight:700}
+.btn{padding:8px 12px;border-radius:6px;border:none;color:#fff;cursor:pointer}
+.btn-blue{background:#1f3c88}
+.btn-red{background:#e63946}
+.info-row{display:flex;justify-content:space-between;margin-bottom:12px}
+input{width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd}
+.flash{padding:8px;border-radius:6px;margin-bottom:8px}
+.flash.success{background:#e6ffef;color:#1a7f3a}
+.flash.error{background:#ffe6e6;color:#a12b2b}
